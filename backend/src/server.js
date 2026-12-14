@@ -10,6 +10,7 @@ const productRoutes = require('./routes/productRoutes');
 const customerRoutes = require('./routes/customerRoutes');
 const supplierRoutes = require('./routes/supplierRoutes');
 const purchaseRoutes = require('./routes/purchaseRoutes');
+const salesRoutes = require('./routes/salesRoutes');
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/suppliers', supplierRoutes);
 app.use('/api/purchases', purchaseRoutes);
+app.use('/api/sales', salesRoutes);
 
 // Test route
 app.get('/', (req, res) => {

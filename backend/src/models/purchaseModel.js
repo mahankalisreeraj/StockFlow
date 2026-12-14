@@ -81,7 +81,7 @@ const getAllPurchases = async (
 const getPurchaseById = async (id) => {
 
     let query = `
-        SELECT
+    SELECT
         p.purchase_id,
         s.supplier_name,
         p.purchase_date,
@@ -181,7 +181,7 @@ const createPurchase = async (purchaseData) => {
             throw new Error("Invalid discount or tax amount");
         }
 
-        if (discount > subtotal) {
+        if (discount >  subtotal) {
             throw new Error("Discount cannot exceed subtotal");
         }
 
@@ -549,25 +549,25 @@ const updatePurchase = async (
             }
         }
 
-        // Step 2: Calculate subtotal and total
-        const subtotal = items.reduce((sum, item) => {
-            return sum + (item.quantity * item.unit_cost);
-        }, 0);
+            // Step 2: Calculate subtotal and total
+            const subtotal = items.reduce((sum, item) => {
+                return sum + (item.quantity * item.unit_cost);
+            }, 0);
 
-        const total_amount = subtotal - discount + tax_amount;
+            const total_amount = subtotal - discount + tax_amount;
 
-        if (
-            !Number.isFinite(discount) ||
-            discount < 0 ||
-            !Number.isFinite(tax_amount) ||
-            tax_amount < 0
-        ) {
-            throw new Error("Invalid discount or tax amount");
-        }
+            if (
+                !Number.isFinite(discount) ||
+                discount < 0 ||
+                !Number.isFinite(tax_amount) ||
+                tax_amount < 0
+            ) {
+                throw new Error("Invalid discount or tax amount");
+            }
 
-        if (discount > subtotal) {
-            throw new Error("Discount cannot exceed subtotal");
-        }
+            if (discount > subtotal) {
+                throw new Error("Discount cannot exceed subtotal");
+            }
 
         // Step 3: Connect and start transaction
         client = await pool.connect();
