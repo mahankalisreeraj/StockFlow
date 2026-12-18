@@ -12,4 +12,32 @@ router.post(
     userController.createUser
 );
 
+router.get(
+    '/',
+    authenticateUser,
+    authorizeRole('admin'),
+    userController.getAllUsers
+);
+
+router.get(
+    '/:id',
+    authenticateUser,
+    authorizeRole('admin'),
+    userController.getUserById
+);
+
+router.put(
+    '/:id',
+    authenticateUser,
+    authorizeRole('admin'),
+    userController.updateUser
+);
+
+router.patch(
+    '/:id/deactivate',
+    authenticateUser,
+    authorizeRole('admin'),
+    userController.deactivateUser
+);
+
 module.exports = router;

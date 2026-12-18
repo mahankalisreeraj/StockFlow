@@ -18,6 +18,10 @@ const authenticateUser = async (req, res, next) => {
 
         const token = authHeader.split(' ')[1];
 
+        if (!process.env.JWT_SECRET) {
+            throw new Error('JWT_SECRET is not configured');
+        }
+
         // Verify JWT token
         const decoded = jwt.verify(
             token,

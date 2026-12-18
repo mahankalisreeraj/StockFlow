@@ -84,10 +84,91 @@ const updateLastLogin = async (id) => {
     return result.rows[0];
 };
 
+// Get all users
+const getAllUsers = async () => {
+    const query = `
+        SELECT
+            user_id,
+            full_name,
+            email,
+            role,
+            phone_no,
+            is_active,
+            profile_image,
+            created_at,
+            last_login
+        FROM users
+        ORDER BY user_id ASC
+    `;
+
+    const result = await pool.query(query);
+
+    return result.rows;
+};
+
+// Update user details
+const updateUser = async (
+    id,
+    fullName,
+    email,
+    passwordHash,
+    phoneNo
+) => {
+
+    const query = `
+        UPDATE users
+        SET
+            full_name = $1,
+            email = $2,
+            password_hash = COALESCE($3, password_hash),
+            phone_no = $4
+        WHERE user_id = $5
+        RETURNING
+            user_id, full_name, email,
+            role, phone_no, is_active,
+            profile_image, created_at
+    `;
+
+    const values = [
+        fullName,
+        email,
+        passwordHash,
+        phoneNo,
+        id
+    ];
+
+    const result = await pool.query(query, values);
+
+    return result.rows[0];
+};
+
+
+// Deactivate user
+const deactivateUser = async (id) => {
+
+    const query = `
+        UPDATE users
+        SET is_active = false
+        WHERE user_id = $1
+        RETURNING
+            user_id,
+            full_name,
+            email,
+            role,
+            is_active
+    `;
+
+    const result = await pool.query(query, [id]);
+
+    return result.rows[0];
+};
 
 module.exports = {
     getUserByEmail,
     getUserById,
     createUser,
-    updateLastLogin
+    updateLastLogin,
+    getAllUsers,
+    updateUser,
+    deactivateUser
 };
