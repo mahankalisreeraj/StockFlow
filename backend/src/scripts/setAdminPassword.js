@@ -1,5 +1,5 @@
 const bcrypt = require('bcrypt');
-const pool = require('../src/config/db');
+const pool = require('../config/db');
 const readline = require('readline');
 
 const rl = readline.createInterface({
@@ -9,7 +9,7 @@ const rl = readline.createInterface({
 
 rl.question('Enter new Admin password: ', async (password) => {
     try {
-        const passwordHash = await bcrypt.hash(password, 12);
+        const passwordHash = await bcrypt.hash(String(password), 12);
 
         const result = await pool.query(
             `UPDATE users
