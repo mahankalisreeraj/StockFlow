@@ -102,6 +102,9 @@ const createPurchase = async (req, res) => {
             items
         } = req.body;
 
+        // Get logged-in user's ID
+        const userId = req.user.userId;
+
         const purchase = await purchaseModel.createPurchase({
             supplier_id,
             purchase_date,
@@ -111,7 +114,7 @@ const createPurchase = async (req, res) => {
             reference_number,
             notes,
             items
-        });
+        }, userId);
 
         if (!purchase) {
             return res.status(400).json({
@@ -136,32 +139,33 @@ const createPurchase = async (req, res) => {
     }
 };
 
-const receivePurchase = async (req,res) => {
+const receivePurchase = async (req, res) => {
 
-    try{
-        
+    try {
+
         const { id } = req.params;
 
-        const userId  = 1; //temporary user allocation
+        // Get logged-in user's ID
+        const userId = req.user.userId;
 
         const result = await purchaseModel.receivePurchase(id, userId);
 
         return res.status(200).json({
             success: true,
-            message: "Purchase recieved successfully",
-            data : result
+            message: "Purchase received successfully",
+            data: result
         });
 
     } catch (error) {
 
-        console.log("Error recieving message : ",error.message);
+        console.log("Error receiving purchase:", error.message);
 
         return res.status(500).json({
             success: false,
-            message: "An error occurred while recieving the purchase"
+            message: "An error occurred while receiving the purchase"
         });
     }
-}
+};
 
 const cancelPurchase = async (req,res) => {
     

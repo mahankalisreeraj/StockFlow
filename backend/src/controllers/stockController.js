@@ -184,7 +184,7 @@ const manualAdjustment = async (req, res) => {
             });
         }
 
-        const userId = 1; // temporary allocation for testing
+        const userId = req.user.userId; 
 
         const result = await stockModel.manualAdjustment(
             Number(productId),

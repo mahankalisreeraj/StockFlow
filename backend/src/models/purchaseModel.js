@@ -143,7 +143,7 @@ const getPurchaseById = async (id) => {
 
 }; 
 
-const createPurchase = async (purchaseData) => {
+const createPurchase = async (purchaseData, userId) => {
 
     let client;
     let transactionStarted = false;
@@ -212,7 +212,7 @@ const createPurchase = async (purchaseData) => {
             total_amount,
             'pending',
             notes,
-            1,
+            userId,
             reference_number,
             'pending',
             payment_terms

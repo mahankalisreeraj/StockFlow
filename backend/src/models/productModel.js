@@ -217,11 +217,42 @@ const deleteProduct = async (id) => {
     return result.rows[0];
 };
 
+const checkCategoryExists = async (categoryId) => {
+    const query = `
+        SELECT category_id
+        FROM categories
+        WHERE category_id = $1
+        AND is_active = true
+    `;
+
+    const result = await pool.query(query, [categoryId]);
+
+    return result.rows.length > 0;
+};
+
+
+const checkSkuExists = async (sku, excludeProductId = null) => {
+    const query = `
+        SELECT product_id
+        FROM products
+        WHERE LOWER(sku) = LOWER($1)
+        AND ($2::integer IS NULL OR product_id <> $2)
+    `;
+
+    const result = await pool.query(query, [
+        sku,
+        excludeProductId
+    ]);
+
+    return result.rows.length > 0;
+};
 
 module.exports = {
     getAllProducts,
     getProductById,
     createProduct,
     updateProduct,
-    deleteProduct 
+    deleteProduct,
+    checkCategoryExists,
+    checkSkuExists
 };

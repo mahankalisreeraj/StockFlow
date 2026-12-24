@@ -177,6 +177,12 @@ const createSale = async (saleData) => {
             throw new Error("At least one sale item is required");
         }
 
+        const productIds = items.map(item => item.product_id);
+
+        if (new Set(productIds).size !== productIds.length) {
+            throw new Error("Duplicate products are not allowed");
+        }
+
         // Validate each item
         for (const item of items) {
             if (

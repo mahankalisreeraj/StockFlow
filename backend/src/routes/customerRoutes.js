@@ -1,21 +1,16 @@
+
 const express = require('express');
 const router = express.Router();
 
 const customerController = require('../controllers/customerController');
+const { authenticateUser, authorizeRole } = require('../middleware/authMiddleware');
 
-// Get all customers
+router.use(authenticateUser, authorizeRole('admin'));
+
 router.get('/', customerController.getAllCustomers);
-
-// Get customer by ID
 router.get('/:id', customerController.getCustomerById);
-
-// Create customer
 router.post('/', customerController.createCustomer);
-
-// Update customer
 router.put('/:id', customerController.updateCustomer);
-
-// Deactivate customer
 router.patch('/:id/deactivate', customerController.deactivateCustomer);
 
 module.exports = router;

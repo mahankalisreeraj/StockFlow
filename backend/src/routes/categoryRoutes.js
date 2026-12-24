@@ -3,14 +3,16 @@ const express = require('express');
 const router = express.Router();
 
 const categoryController = require('../controllers/categoryController');
+const { authenticateUser, authorizeRole } = require('../middleware/authMiddleware');
 
-// GET all categories
+router.use(authenticateUser);
+
+// View categories - Admin and User
 router.get('/', categoryController.getAllCategories);
-// POST - Create a new category
-router.post('/', categoryController.createCategory);
-// PUT - Update an existing category
-router.put('/:id', categoryController.updateCategory);
-// DELETE - Deactivate a category
-router.delete('/:id', categoryController.deactivateCategory);
+
+// Manage categories - Admin only
+router.post('/', authorizeRole('admin'), categoryController.createCategory);
+router.put('/:id', authorizeRole('admin'), categoryController.updateCategory);
+router.delete('/:id', authorizeRole('admin'), categoryController.deactivateCategory);
 
 module.exports = router;

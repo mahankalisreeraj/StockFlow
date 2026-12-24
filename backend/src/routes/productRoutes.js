@@ -3,20 +3,15 @@ const express = require('express');
 const router = express.Router();
 
 const productController = require('../controllers/productController');
+const { authenticateUser, authorizeRole } = require('../middleware/authMiddleware');
 
-// GET all products
+router.use(authenticateUser);
+
 router.get('/', productController.getAllProducts);
-
-// GET product by ID
 router.get('/:id', productController.getProductById);
 
-// POST - Create a new product
-router.post('/', productController.createProduct);
-
-// PUT - Update an existing product
-router.put('/:id', productController.updateProduct);
-
-// DELETE - Deactivate a product
-router.delete('/:id', productController.deleteProduct);
+router.post('/', authorizeRole('admin'), productController.createProduct);
+router.put('/:id', authorizeRole('admin'), productController.updateProduct);
+router.delete('/:id', authorizeRole('admin'), productController.deleteProduct);
 
 module.exports = router;

@@ -121,7 +121,7 @@ const createSale = async (req, res) => {
             items
         } = req.body;
 
-        const created_by = 1;
+        const created_by = req.user.userId;
 
         const saleData = {
             customer_id,
@@ -167,7 +167,7 @@ const completeSale = async (req, res) => {
             });
         }
 
-        const userId = 1; // temporary user allocation for testing
+        const userId = req.user.userId; 
 
         const result = await salesModel.completeSale(Number(id), userId);
 
